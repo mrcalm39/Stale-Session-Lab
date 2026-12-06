@@ -12,13 +12,99 @@ The application intentionally contains two modes:
 
 ## Requirements
 
+- Python
 - Docker
 - A web browser
 - Git (optional)
 
 Python is not required when using Docker.
 
-## 🚀 How to Run this Practical Lab Locally
+
+### Manual Installation (Without Docker)
+
+You can also run Stale Session Lab locally using Python without Docker.
+
+#### 1. Clone the repository
+
+```bash
+git clone https://github.com/mrcalm39/Stale-Session-Lab.git
+```
+
+#### 2. Navigate into the project directory
+
+```bash
+cd Stale-Session-Lab
+```
+
+#### 3. Create a Python virtual environment
+
+```bash
+python3 -m venv venv
+```
+
+#### 4. Activate the virtual environment
+
+**Linux / Kali Linux / Ubuntu / macOS:**
+
+```bash
+source venv/bin/activate
+```
+
+**Windows (PowerShell):**
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+**Windows (Command Prompt):**
+
+```cmd
+venv\Scripts\activate.bat
+```
+
+#### 5. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+#### 6. Start the application
+
+```bash
+python3 app.py
+```
+
+On Windows, if `python3` is not recognized, use:
+
+```powershell
+python app.py
+```
+
+#### 7. Access the lab
+
+Open your browser and navigate to:
+
+```text
+http://127.0.0.1:5000
+```
+
+The application should now be running locally.
+
+#### 8. Stop the application
+
+Press `CTRL + C` in your terminal to stop the application.
+
+To leave the virtual environment, run:
+
+```bash
+deactivate
+```
+
+**Note:** Keep the virtual environment activated whenever you want to run the application again. You do not need to reinstall the dependencies each time.
+
+
+
+## 🚀 How to Run this Practical Lab Using Docker
 
 You can launch this fully functional application environment on your local machine using **Docker** to see the flaw in action.
 
@@ -268,3 +354,5 @@ session-invalidation-lab/
 This repository intentionally contains a vulnerable mode. Do not expose it to the public internet. Use it for local learning, authorized testing, security training, and portfolio demonstrations.
 
 The password hashing, email flow, CSRF handling, and Flask server configuration are simplified for teaching and are not production implementations.
+
+### Disclaimer: This application intentionally contains vulnerable functionality for educational and security testing purposes. Run it only in a controlled local environment. Do not expose it to the public internet or use it with real user credentials.
