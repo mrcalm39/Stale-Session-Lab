@@ -28,33 +28,30 @@ Make sure you have [Docker Desktop](https://docker.com) installed and running on
 ### 1. Clone the Repository
 Open your terminal or command prompt and clone this repository to your local machine:
 ```bash
-git clone https://github.com/mrcalm39/Security-Research-Write-up.git
+git clone https://github.com/mrcalm39/Stale-Session-Lab.git
 ```
 
 ### 2. Navigate to the Project Directory
 Change your terminal directory into the folder containing the lab files:
 ```bash
-cd session-reset-lab
+cd Stale-Session-Lab
 ```
 
 ### 3. Build the Lab Container
 Build the Docker image using the customized **joeseclab** tag:
 ```bash
-docker build -t session-reset-lab .
+docker build -t stale-session-lab .
 ```
 
 ### 4. Run Fixed Mode
 Stop and remove the vulnerable container:
 ```bash
-docker rm -f session-reset-lab
+docker rm -f stale-session-lab-vulnerable
 ```
 
 ### 4. Run the Vulnerable Mode
 ```bash
-docker run --name session-reset-lab \
-  -p 5000:5000 \
-  -e LAB_MODE=vulnerable \
-  session-reset-lab
+docker run --name stale-session-lab-vulnerable -p 5000:5000 -e LAB_MODE=vulnerable stale-session-lab
 ```
 
 ### 5. Access the Portal
@@ -159,10 +156,7 @@ docker rm -f session-invalidation-lab
 Run fixed mode:
 
 ```bash
-docker run --name session-invalidation-lab \
-  -p 5000:5000 \
-  -e LAB_MODE=fixed \
-  session-invalidation-lab
+docker run --name stale-session-lab-fixed -p 5000:5000 -e LAB_MODE=fixed stale-session-lab
 ```
 
 Repeat the same exercise. After the password reset, the old session should no longer access `/dashboard`; it should be sent back to login.
